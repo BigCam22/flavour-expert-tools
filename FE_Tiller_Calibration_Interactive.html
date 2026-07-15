@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flavour Expert Tiller Calibration Sign-Off</title>
+<style>
+  :root{
+    --green:#17843a;
+    --green2:#21a84a;
+    --black:#111;
+    --dark:#1b1b1b;
+    --white:#fff;
+    --grey:#f3f3f3;
+    --red:#d93025;
+    --amber:#f9ab00;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0e0e0e;
+    color:#fff;
+    line-height:1.35;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:18px 14px 120px}
+  .hero{
+    border:3px solid var(--green);
+    border-radius:18px;
+    padding:22px;
+    background:linear-gradient(135deg,#111,#1b1b1b 60%,#093b1c);
+    box-shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  .tag{display:inline-block;background:var(--green);padding:8px 12px;border-radius:8px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:13px}
+  h1{font-size:34px;margin:18px 0 5px;text-transform:uppercase;letter-spacing:.5px}
+  .subtitle{font-size:16px;color:#e8e8e8;margin:0 0 10px}
+  .section{background:#fff;color:#111;border-radius:16px;padding:18px;margin-top:16px;border:2px solid #e8e8e8}
+  h2{margin:0 0 12px;font-size:22px;text-transform:uppercase;color:#111}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  label{font-weight:700;display:block;margin-bottom:5px}
+  input,textarea,select{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .q{border:2px solid #ddd;border-radius:14px;margin:12px 0;padding:14px;background:#fafafa}
+  .q.critical{border-color:#ffb3ad;background:#fff7f6}
+  .q-title{font-weight:800;font-size:16px;margin-bottom:6px;display:flex;gap:8px;align-items:flex-start}
+  .crit{display:inline-block;background:var(--red);color:white;border-radius:6px;padding:3px 7px;font-size:11px;text-transform:uppercase;white-space:nowrap}
+  .help{color:#555;font-size:13px;margin-bottom:10px}
+  .buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .btnRadio input{display:none}
+  .btnRadio span{display:block;text-align:center;padding:12px;border-radius:10px;border:2px solid #bbb;background:#fff;font-weight:800;cursor:pointer;user-select:none}
+  .btnRadio input:checked + span.yes{background:var(--green);color:#fff;border-color:var(--green)}
+  .btnRadio input:checked + span.no{background:var(--red);color:#fff;border-color:var(--red)}
+  .btnRadio input:checked + span.na{background:#555;color:#fff;border-color:#555}
+  .scorebar{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:4px solid var(--green);padding:12px 14px;z-index:10;box-shadow:0 -4px 20px rgba(0,0,0,.45)}
+  .scoreinner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+  .result{font-size:24px;font-weight:900;text-transform:uppercase}
+  .pass{color:#5ee083}.fail{color:#ff6961}.pending{color:#ddd}.warn{color:#ffd166}
+  .meta{font-size:14px;color:#ddd;margin-top:3px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  button{border:0;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:800;cursor:pointer}
+  .primary{background:var(--green);color:#fff}.secondary{background:#fff;color:#111}.danger{background:#3a3a3a;color:#fff}
+  .summaryBox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .tile{background:#f6f6f6;border-radius:12px;padding:12px;text-align:center;border:1px solid #ddd}
+  .tile strong{font-size:24px;display:block;color:var(--green)}
+  .small{font-size:13px;color:#555}
+  .note{background:#e9f7ee;border-left:6px solid var(--green);padding:12px;border-radius:10px;color:#111;margin-top:12px}
+  .siggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){
+    .grid,.siggrid,.summaryBox{grid-template-columns:1fr}
+    h1{font-size:28px}
+    .buttons{grid-template-columns:1fr}
+    .scoreinner{grid-template-columns:1fr}
+    .actions{justify-content:stretch}.actions button{flex:1}
+    .wrap{padding-bottom:190px}
+  }
+  @media print{
+    body{background:#fff;color:#111}.wrap{max-width:100%;padding:0}.hero{color:#111;background:#fff;border-color:#111}.tag{background:#111;color:#fff}.section{break-inside:avoid}.scorebar{position:static;background:#fff;color:#111;border-top:2px solid #111}.actions{display:none}.q{break-inside:avoid}.result{color:#111!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">FE x Wingstop</span>
+    <h1>Tiller Calibration Sign-Off</h1>
+    <p class="subtitle">Interactive pass/fail sheet based on the OCL Cashier standards.</p>
+    <p class="subtitle"><strong>Pass rule:</strong> 90% or above, with no critical misses. Critical misses are allergy check, order repeat-back, wait time and food safety/clean-as-you-go.</p>
+  </div>
+
+  <div class="section">
+    <h2>Candidate Details</h2>
+    <div class="grid">
+      <div><label>Crew Member / FE Candidate</label><input id="candidate" placeholder="Name"></div>
+      <div><label>Calibrator / Manager</label><input id="manager" placeholder="Name"></div>
+      <div><label>Store</label><input id="store" placeholder="Wingstop - Merry Hill"></div>
+      <div><label>Date</label><input id="date" type="date"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Calibration Checklist</h2>
+    <div id="questions"></div>
+  </div>
+
+  <div class="section">
+    <h2>Summary</h2>
+    <div class="summaryBox">
+      <div class="tile"><strong id="scoreTile">0%</strong><span>Score</span></div>
+      <div class="tile"><strong id="yesTile">0</strong><span>Standards Met</span></div>
+      <div class="tile"><strong id="missTile">0</strong><span>Misses</span></div>
+    </div>
+    <div class="note" id="feedbackNote">Complete the checklist to generate the result.</div>
+    <label style="margin-top:14px">Feedback / Evidence</label>
+    <textarea id="feedback" placeholder="What did they do well? What needs coaching before sign-off?"></textarea>
+  </div>
+
+  <div class="section">
+    <h2>Sign-Off</h2>
+    <div class="siggrid">
+      <div><label>Manager Signature</label><input placeholder="Type name / sign after print"></div>
+      <div><label>Crew Member Signature</label><input placeholder="Type name / sign after print"></div>
+    </div>
+    <p class="small">This sheet supports calibration only. Final FE sign-off should follow the full nomination, training and DM sense-check process.</p>
+  </div>
+</div>
+
+<div class="scorebar">
+  <div class="scoreinner">
+    <div>
+      <div id="result" class="result pending">Pending</div>
+      <div id="meta" class="meta">Answer the checklist to calculate pass/fail.</div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="calculate()">Calculate</button>
+      <button class="secondary" onclick="window.print()">Print / Save PDF</button>
+      <button class="danger" onclick="resetForm()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const checks = [
+  {t:'Engages the guest first', h:'Candidate should acknowledge and engage the guest before the guest has to lead the interaction.'},
+  {t:'Greets the guest in a friendly manner', h:'Friendly tone, positive language and confident welcome.'},
+  {t:'Uses positive body language', h:'Eye contact, smile, shoulders back, confident presence.'},
+  {t:'Asks if the guest has been to Wingstop before', h:'Uses this to tailor the guest journey and explain the menu where needed.'},
+  {t:'Asks if the guest has any allergies', h:'Must be asked clearly and confidently before order completion.', critical:true},
+  {t:'Confidently explains the menu and flavours when asked', h:'Can explain flavours, heat levels, bundles, new launches and popular options.'},
+  {t:'Offers Cajun or BBQ Ranch as standard with protein', h:'Adds value and follows tiller expectations.'},
+  {t:'Offers fries as large as standard', h:'Uses confident language such as “is that large?” where appropriate.'},
+  {t:'Upsells an additional item', h:'Examples: corn, Big Ranch, trio of ranch, freestyle or relevant add-on.'},
+  {t:'Repeats the order back', h:'Checks order accuracy before payment / completion.', critical:true},
+  {t:'Shares estimated wait time when handing the table tent', h:'Sets guest expectation clearly.', critical:true},
+  {t:'Uses clean-as-you-go throughout the shift', h:'Maintains cleanliness, food safety and guest-facing standards.', critical:true}
+];
+
+function render(){
+  const container = document.getElementById('questions');
+  container.innerHTML = '';
+  checks.forEach((c,i)=>{
+    const div = document.createElement('div');
+    div.className = 'q' + (c.critical ? ' critical' : '');
+    div.innerHTML = `
+      <div class="q-title"><span>${i+1}. ${c.t}</span>${c.critical ? '<span class="crit">Critical</span>' : ''}</div>
+      <div class="help">${c.h}</div>
+      <div class="buttons">
+        <label class="btnRadio"><input type="radio" name="q${i}" value="yes" onchange="calculate()"><span class="yes">Yes</span></label>
+        <label class="btnRadio"><input type="radio" name="q${i}" value="no" onchange="calculate()"><span class="no">No</span></label>
+        <label class="btnRadio"><input type="radio" name="q${i}" value="na" onchange="calculate()"><span class="na">N/A</span></label>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function calculate(){
+  let yes=0,no=0,na=0,answered=0,criticalMiss=[];
+  checks.forEach((c,i)=>{
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!selected) return;
+    answered++;
+    if(selected.value==='yes') yes++;
+    if(selected.value==='no') { no++; if(c.critical) criticalMiss.push(i+1); }
+    if(selected.value==='na') na++;
+  });
+  const applicable = checks.length - na;
+  const score = applicable > 0 ? Math.round((yes / applicable) * 100) : 0;
+  const complete = answered === checks.length;
+  const result = document.getElementById('result');
+  const meta = document.getElementById('meta');
+  const note = document.getElementById('feedbackNote');
+  document.getElementById('scoreTile').textContent = score + '%';
+  document.getElementById('yesTile').textContent = yes;
+  document.getElementById('missTile').textContent = no;
+
+  result.className = 'result';
+  if(!complete){
+    result.textContent='Pending'; result.classList.add('pending');
+    meta.textContent=`${answered}/${checks.length} answered. Complete all questions for pass/fail.`;
+    note.textContent='Complete the checklist to generate the result.';
+    return;
+  }
+  const pass = score >= 90 && criticalMiss.length === 0;
+  if(pass){
+    result.textContent='PASS - Tiller Calibrated'; result.classList.add('pass');
+    meta.textContent=`Score: ${score}%. No critical misses.`;
+    note.textContent='Candidate has met the tiller calibration standard. Continue to reinforce consistency through live observations and OCLs.';
+  } else {
+    result.textContent='FAIL - Further Coaching Required'; result.classList.add('fail');
+    const reason = criticalMiss.length ? `Critical miss on question(s): ${criticalMiss.join(', ')}.` : `Score below 90%.`;
+    meta.textContent=`Score: ${score}%. ${reason}`;
+    note.textContent='Candidate should receive targeted coaching and be re-observed before sign-off. Focus on the missed standards and evidence improvement on the next calibration.';
+  }
+}
+
+function resetForm(){
+  if(!confirm('Reset the whole sheet?')) return;
+  document.querySelectorAll('input, textarea').forEach(el=>{
+    if(el.type==='radio') el.checked=false;
+    else if(el.id !== 'date') el.value='';
+  });
+  setToday();
+  calculate();
+}
+function setToday(){
+  const d = new Date();
+  const iso = d.toISOString().slice(0,10);
+  document.getElementById('date').value = iso;
+}
+render(); setToday(); calculate();
+</script>
+</body>
+</html>
